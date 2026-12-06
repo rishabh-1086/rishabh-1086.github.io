@@ -204,6 +204,30 @@
     });
   }
 
+  /* ---- Sidebar: keep it in view while scrolling, but only when the whole card fits in the window ---- */
+  function bindSide() {
+    var side = document.querySelector(".side");
+    if (!side) return;
+    var wide = window.matchMedia("(min-width: 941px)");
+    function update() {
+      side.classList.toggle("is-pinned", wide.matches && side.offsetHeight <= window.innerHeight);
+    }
+    update();
+    window.addEventListener("resize", update);
+    window.addEventListener("load", update);
+    if ("ResizeObserver" in window) new ResizeObserver(update).observe(side);
+  }
+
+  /* ---- Logo tiles: if a remotely hosted logo cannot load, show the organisation's initial instead ---- */
+  function bindLogos() {
+    Array.prototype.forEach.call(document.querySelectorAll(".aff__logo img"), function (img) {
+      var tile = img.parentNode;
+      function missing() { tile.classList.add("is-missing"); }
+      if (img.complete && img.naturalWidth === 0) missing();
+      else img.addEventListener("error", missing);
+    });
+  }
+
   /* ---- Footer year ---- */
   function bindYear() {
     document.querySelectorAll("[data-year]").forEach(function (y) {
@@ -214,6 +238,7 @@
   function init() {
     bindTheme(); bindReveal(); bindNewsScroll();
     bindCopy(); bindSecnav(); bindYear(); bindZoom();
+    bindSide(); bindLogos();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
