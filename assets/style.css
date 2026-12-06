@@ -478,6 +478,8 @@ details.pub__abs p {
   margin: 6px 0 14px; color: var(--ink);
 }
 .page-head p { font: 400 17px/1.62 var(--font-text); color: var(--ink-2); margin: 0; max-width: 60ch; }
+.page-head p + p { margin-top: 12px; }
+.page-head p b { color: var(--ink); font-weight: 500; }      /* names of methods in the intro */
 
 .subhead {
   font: 500 12px/1 var(--font-label); letter-spacing: .18em; text-transform: uppercase;
@@ -1071,12 +1073,15 @@ a.aff:hover .aff__name { color: var(--accent); }
    One bar at the top of the page column, in two levels that look
    different on purpose, so they cannot be mistaken for each other:
      1. the site's pages - Home, Research, Experience - as tabs
-        (serif, the current page underlined), with the light / dark switch;
-     2. "On this page" - jump links to the sections of the page
-        being read (small, quiet; the section in view is tinted).
+        (the current page underlined), with the light / dark switch;
+     2. "On this page" - jump links to the sections of the page being
+        read. The bar's bottom line is their rail: one stop per
+        section, filling in as the page is read.
    The bar stays at the top of the window while the page scrolls.
    ============================================================= */
-:root { --topbar-h: 90px; }                  /* the bar's height; main.js keeps this equal to the real value */
+:root { --topbar-h: 85px; }                  /* the bar's height; main.js keeps this equal to the real value */
+:root { --rail-halo: rgba(140, 29, 43, .16); }                      /* the soft ring around the current stop of the "On this page" rail */
+html[data-theme="dark"] { --rail-halo: rgba(227, 96, 121, .28); }
 
 /* the page column: the bar, then the page */
 .col { min-width: 0; max-width: 720px; padding-top: 22px; }
@@ -1112,30 +1117,52 @@ a.aff:hover .aff__name { color: var(--accent); }
 .pagenav a[aria-current="page"]::after { background: var(--accent); }
 .topbar .theme { flex: none; width: 32px; height: 32px; margin-bottom: 4px; border-radius: 50%; }
 
-/* ---- level 2: sections of the current page ---- */
-.secnav { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px 0; }
+/* ---- level 2: sections of the current page. The bar's bottom line doubles as a small rail: every section has a stop
+        on it, right under its name. main.js marks the section being read (.is-active); the stops before it and the line
+        between them are filled in, so the row also shows how far down the page you are ---- */
+.secnav { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .secnav__label {
   flex: none;
   font: 500 10px/1 var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--meta);
 }
 .secnav__links {
-  display: flex; align-items: center; gap: 2px; min-width: 0;
-  margin: -6px -3px; padding: 6px 3px;                   /* room inside the scrolling row for the focus ring and the taller tap area */
+  display: flex; align-items: center; min-width: 0;
+  margin: -6px -5px -9px; padding: 6px 5px 9px;          /* room inside the scrolling row for the focus ring, and for the stops that hang below it */
   overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
 }
 .secnav__links::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: no-preference) { .secnav__links { scroll-behavior: smooth; } }
 .secnav a {
   position: relative; flex: none;
-  padding: 7px 10px; border-radius: 7px;
-  font: 400 13px/1 var(--font-ui);
+  padding: 9px 13px 10px;
+  font: 400 13px/1.2 var(--font-ui);
   color: var(--ink-2); text-decoration: none; white-space: nowrap;
-  transition: color .15s ease, background .15s ease;
+  transition: color .15s ease;
 }
-.secnav a:hover { color: var(--ink); background: var(--accent-wash); }
-.secnav a.is-active { color: var(--accent); background: var(--accent-wash); }
-.secnav a:focus-visible { outline-offset: 1px; }
-.secnav a::before { content: ""; position: absolute; inset: -6px 0; }      /* the tap area is 12px taller than the link looks */
+.secnav a::after {                                       /* the stop: a 9px bead centred on the bar's bottom line, under the first letter of the name */
+  content: ""; position: absolute; left: 13px; bottom: -5px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line-2);
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.secnav a::before {                                      /* the stretch of line from this stop to the next one; only drawn (in the accent colour) once it has been passed */
+  content: ""; position: absolute; left: 22px; right: -13px; bottom: -1.5px;
+  height: 2px; background: transparent;
+  transition: background .2s ease;
+}
+.secnav a:last-child::before { display: none; }
+.secnav a:first-child { padding-left: 5px; }            /* the first name starts close to the row's edge, so names sliding out on a phone stay clear of the label */
+.secnav a:first-child::after { left: 5px; }
+.secnav a:first-child::before { left: 14px; }
+.secnav a:hover { color: var(--ink); }
+.secnav a:hover::after { box-shadow: inset 0 0 0 1.5px var(--accent); }
+/* sections already read */
+.secnav a:has(~ a.is-active)::before { background: var(--accent); }
+.secnav a:has(~ a.is-active)::after { background: var(--accent); box-shadow: none; }
+/* the section being read */
+.secnav a.is-active { color: var(--accent); }
+.secnav a.is-active::after { background: var(--accent); box-shadow: 0 0 0 3px var(--rail-halo); }
+.secnav a:focus-visible { outline-offset: -4px; border-radius: 9px; }       /* drawn inside the link's own box, clear of the stop below */
 /* when the links do not fit (phones) the row scrolls sideways; main.js marks which side has more, and that edge fades out */
 .secnav__links.more-right { -webkit-mask-image: linear-gradient(to left, transparent, #000 34px); mask-image: linear-gradient(to left, transparent, #000 34px); }
 .secnav__links.more-left  { -webkit-mask-image: linear-gradient(to right, transparent, #000 34px); mask-image: linear-gradient(to right, transparent, #000 34px); }
@@ -1153,7 +1180,7 @@ a.aff:hover .aff__name { color: var(--accent); }
 
 /* ---- tablets and phones: the bar is the first thing on the page, edge to edge, above the profile card ---- */
 @media (max-width: 940px) {
-  :root { --topbar-h: 85px; }
+  :root { --topbar-h: 80px; }
   .shell { display: flex; flex-direction: column; align-items: stretch; }
   .col { display: contents; }                            /* lets the bar and the page take their places directly in the stack */
   .side { align-self: stretch; }
@@ -1161,12 +1188,21 @@ a.aff:hover .aff__name { color: var(--accent); }
   .page-head { padding-top: 8px; }
   .pagenav { gap: 26px; }
   .pagenav a { padding: 8px 0 11px; font-size: 15.5px; }
+  .secnav a:not(:first-child) { padding-left: 11px; }
+  .secnav a { padding-right: 11px; }
+  .secnav a:not(:first-child)::after { left: 11px; }
+  .secnav a:not(:first-child)::before { left: 20px; }
+  .secnav a::before { right: -11px; }
 }
 @media (max-width: 360px) {
   .pagenav { gap: 20px; }
   .pagenav a { font-size: 15px; }
-  .secnav { gap: 8px; }
-  .secnav a { padding-inline: 8px; }
+  .secnav { gap: 10px; }
+  .secnav a:not(:first-child) { padding-left: 9px; }
+  .secnav a { padding-right: 9px; }
+  .secnav a:not(:first-child)::after { left: 9px; }
+  .secnav a:not(:first-child)::before { left: 18px; }
+  .secnav a::before { right: -9px; }
 }
 /* very short windows (a phone held sideways): the bar scrolls away with the page instead of taking up the screen */
 @media (max-height: 460px) {
