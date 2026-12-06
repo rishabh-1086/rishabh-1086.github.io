@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20260926b">
+<link rel="stylesheet" href="assets/style.css?v=20261205">
 
 <style>
 /* Keep company names and logos together in About text. */
@@ -703,10 +703,11 @@
 
         <!-- AdviSD -->
         <article class="pub reveal">
-          <div class="pub__media fig">
+          <div class="pub__media fill">
             <img
-              src="images/research/AdviSD_Overview.png"
-              alt="AdviSD: an advisor model learns to advise a frontier LLM via targeted multi-turn self-distillation"
+              src="images/research/AdviSD_Thumb.png"
+              alt="AdviSD overview: a small trained advisor advises a frozen frontier LLM on a multi-turn tool task; it learns from the task reward, and only advice decisions that pass a contrast gate are self-distilled"
+              data-caption="A small trained advisor writes advice, or abstains, before each response of a frozen frontier LLM on a multi-turn tool task. It is trained with GRPO on the task reward plus self-distillation, applied only at the advice decisions that pass the contrast gate. Schematic; the six bars are illustrative."
               loading="lazy"
             >
           </div>
@@ -714,10 +715,10 @@
           <div class="pub__body">
             <h3 class="pub__title">AdviSD: Learning to Advise Frontier LLMs via Targeted Multi-Turn Self-Distillation</h3>
             <p class="pub__authors"><b>Rishabh Agrawal</b>, Hejie Cui, Shasha Li, Shanchan Wu, Sercan Ö. Arık</p>
-            <p class="pub__venue">arXiv preprint 2026</p>
+            <p class="pub__venue"><span class="vtag vtag--plain">arXiv 2026</span> <span class="vname">Preprint</span></p>
 
             <div class="pub__links">
-              <a class="chip" href="https://arxiv.org/pdf/2609.38142" target="_blank" rel="noopener">PAPER</a>
+              <a class="chip chip--paper" href="https://arxiv.org/pdf/2609.38142" target="_blank" rel="noopener">PAPER</a>
             </div>
           </div>
 
@@ -729,10 +730,11 @@
 
         <!-- DistIL -->
         <article class="pub reveal">
-          <div class="pub__media fig">
+          <div class="pub__media fill">
             <img
-              src="images/research/DistIL_Overview.png"
-              alt="DistIL: distributional DAgger with future-aware credit assignment"
+              src="images/research/DistIL_Thumb.png"
+              alt="DistIL overview: a student policy climbs steadily to a feedback-conditioned teacher, while on-policy self-distillation goes up and down"
+              data-caption="The teacher is the same model conditioned on rich feedback: execution traces, tool outputs, expert corrections, self-evaluations. DistIL trains the student toward it with a forward cross-entropy on the student's own rollouts, which guarantees monotonic improvement; on-policy self-distillation (OPSD) has no such guarantee. Height stands for the student's performance. Schematic, not plotted data."
               loading="lazy"
             >
           </div>
@@ -740,22 +742,22 @@
           <div class="pub__body">
             <h3 class="pub__title">Reinforcement Learning from Rich Feedback with Distributional DAgger</h3>
             <p class="pub__authors"><b>Rishabh Agrawal</b>, Jacob Fein-Ashley, Paria Rashidinejad</p>
-            <p class="pub__venue">Advances in Neural Information Processing Systems (NeurIPS) 2026</p>
+            <p class="pub__venue"><span class="vtag">NeurIPS 2026</span> <span class="vname">Advances in Neural Information Processing Systems</span></p>
 
             <div class="pub__also">
               <span>Also accepted at</span>
               <ul>
-                <li>ICML 2026 Workshop on RL from World Feedback</li>
-                <li>3rd AI for Math Workshop: Toward Self-Evolving Scientific Agents at ICML 2026</li>
-                <li>Continual Reinforcement Learning Workshop at RLC 2026</li>
-                <li>Second Workshop on the Foundations of Post-training at COLT 2026</li>
+                <li><span class="vtag vtag--soft">ICML 2026</span> <span>Workshop on RL from World Feedback</span></li>
+                <li><span class="vtag vtag--soft">ICML 2026</span> <span>3rd AI for Math Workshop: Toward Self-Evolving Scientific Agents</span></li>
+                <li><span class="vtag vtag--soft">RLC 2026</span> <span>Continual Reinforcement Learning Workshop</span></li>
+                <li><span class="vtag vtag--soft">COLT 2026</span> <span>Second Workshop on the Foundations of Post-training</span></li>
               </ul>
             </div>
 
             <div class="pub__links">
-              <a class="chip" href="https://arxiv.org/pdf/2606.05152" target="_blank" rel="noopener">PAPER</a>
-              <a class="chip" href="https://rishabh-1086.github.io/project-distIL/" target="_blank" rel="noopener">PROJECT WEBSITE</a>
-              <a class="chip" href="https://github.com/rishabh-1086/distIL" target="_blank" rel="noopener">CODE</a>
+              <a class="chip chip--paper" href="https://arxiv.org/pdf/2606.05152" target="_blank" rel="noopener">PAPER</a>
+              <a class="chip chip--site" href="https://rishabh-1086.github.io/project-distIL/" target="_blank" rel="noopener">PROJECT WEBSITE</a>
+              <a class="chip chip--code" href="https://github.com/rishabh-1086/distIL" target="_blank" rel="noopener">CODE</a>
             </div>
           </div>
 
@@ -767,10 +769,11 @@
 
         <!-- RBFM -->
         <article class="pub reveal">
-          <div class="pub__media fig">
+          <div class="pub__media fill">
             <img
-              src="images/research/BFM_Overview.png"
-              alt="RBFM: robust task inference under dynamics shift"
+              src="images/research/RBFM_Thumb.png"
+              alt="Robust BFM overview: one frozen behavior foundation model; FB-IL and RBFM infer different task vectors, and only RBFM keeps walking as the dynamics shift"
+              data-caption="One frozen behavior foundation model, two ways to infer the task vector z. FB-IL minimizes the imitation loss under the nominal dynamics; RBFM minimizes the worst case over an uncertainty set of dynamics, so its return holds up better as the dynamics shift. Schematic, not plotted data."
               loading="lazy"
             >
           </div>
@@ -778,10 +781,10 @@
           <div class="pub__body">
             <h3 class="pub__title">When Dynamics Shift, Robust Task Inference Wins: Offline Imitation Learning with Behavior Foundation Models Revisited</h3>
             <p class="pub__authors"><b>Rishabh Agrawal</b>, Rahul Jain, Ashutosh Nayyar</p>
-            <p class="pub__venue">Advances in Neural Information Processing Systems (NeurIPS) 2026</p>
+            <p class="pub__venue"><span class="vtag">NeurIPS 2026</span> <span class="vname">Advances in Neural Information Processing Systems</span></p>
 
             <div class="pub__links">
-              <a class="chip" href="https://arxiv.org/abs/2605.17017" target="_blank" rel="noopener">PAPER</a>
+              <a class="chip chip--paper" href="https://arxiv.org/abs/2605.17017" target="_blank" rel="noopener">PAPER</a>
             </div>
           </div>
 
@@ -793,10 +796,11 @@
 
         <!-- BE-DROIL -->
         <article class="pub reveal">
-          <div class="pub__media fig">
+          <div class="pub__media fill">
             <img
-              src="images/research/bedroil.png"
-              alt="BE-DROIL method overview"
+              src="images/research/BEDROIL_Thumb.png"
+              alt="BE-DROIL overview: expert demos come from nominal dynamics; under shifted dynamics BE-DROIL stays on course while behavioral cloning fails"
+              data-caption="Expert demonstrations exist only under the nominal dynamics. BE-DROIL solves a min-max over the dynamics in an uncertainty set around the nominal one, subject to the balance equation, which becomes worst-case weights on the nominal data. Under shifted dynamics it stays on course where behavioral cloning degrades. Schematic, not plotted data."
               loading="lazy"
             >
           </div>
@@ -804,18 +808,18 @@
           <div class="pub__body">
             <h3 class="pub__title">Balance Equation-based Distributionally Robust Offline Imitation Learning</h3>
             <p class="pub__authors"><b>Rishabh Agrawal</b>, Yusuf Alvi, Rahul Jain, Ashutosh Nayyar</p>
-            <p class="pub__venue">8th Annual Conference on Learning for Dynamics and Control (L4DC) 2026</p>
+            <p class="pub__venue"><span class="vtag">L4DC 2026</span> <span class="vname">8th Annual Conference on Learning for Dynamics and Control</span></p>
 
             <div class="pub__also">
               <span>Also accepted at</span>
               <ul>
-                <li>Workshop on Embodied and Safe-Assured Robotic Systems at NeurIPS 2025 <b>(Oral presentation)</b></li>
+                <li><span class="vtag vtag--soft">NeurIPS 2025</span> <span>Workshop on Embodied and Safe-Assured Robotic Systems <span class="award">Oral presentation</span></span></li>
               </ul>
             </div>
 
             <div class="pub__links">
-              <a class="chip" href="https://arxiv.org/pdf/2511.07942" target="_blank" rel="noopener">PAPER</a>
-              <a class="chip" href="https://drive.google.com/file/d/18N2SxQt2KH1-woaaxWRmWElP4vXIaXfo/view?usp=sharing" target="_blank" rel="noopener">TALK</a>
+              <a class="chip chip--paper" href="https://arxiv.org/pdf/2511.07942" target="_blank" rel="noopener">PAPER</a>
+              <a class="chip chip--talk" href="https://drive.google.com/file/d/18N2SxQt2KH1-woaaxWRmWElP4vXIaXfo/view?usp=sharing" target="_blank" rel="noopener">TALK</a>
             </div>
           </div>
 
@@ -842,10 +846,10 @@
           <div class="pub__body">
             <h3 class="pub__title">Markov Balance Satisfaction Improves Performance in Strictly Batch Offline Imitation Learning</h3>
             <p class="pub__authors"><b>Rishabh Agrawal</b>, Nathan Dahlin, Rahul Jain, Ashutosh Nayyar</p>
-            <p class="pub__venue">Proceedings of the AAAI Conference on Artificial Intelligence 2025</p>
+            <p class="pub__venue"><span class="vtag">AAAI 2025</span> <span class="vname">Proceedings of the AAAI Conference on Artificial Intelligence</span></p>
 
             <div class="pub__links">
-              <a class="chip" href="https://arxiv.org/pdf/2408.09125" target="_blank" rel="noopener">PAPER</a>
+              <a class="chip chip--paper" href="https://arxiv.org/pdf/2408.09125" target="_blank" rel="noopener">PAPER</a>
             </div>
           </div>
 
@@ -1172,6 +1176,6 @@
   </main>
 </div>
 
-<script src="assets/main.js?v=20260926b" defer></script>
+<script src="assets/main.js?v=20261205" defer></script>
 </body>
 </html>
