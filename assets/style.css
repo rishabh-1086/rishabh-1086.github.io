@@ -769,11 +769,13 @@ details.pub__abs p {
   --accent-line: rgba(140, 29, 43, .40);
   --tag-ink: #FFFFFF;
   --gold: #7A5800; --gold-bg: #FBF1D3; --gold-line: #E2C873;
+  --venue: #9A3B49;            /* colour of venue and workshop names: change this one value to restyle them */
 }
 html[data-theme="dark"] {
   --accent-line: rgba(227, 96, 121, .50);
   --tag-ink: #1B1116;
   --gold: #F0CB6B; --gold-bg: rgba(240, 203, 107, .12); --gold-line: rgba(240, 203, 107, .40);
+  --venue: #EBA4B1;
 }
 
 /* ---- Venue tags: the short venue + year reads at a glance, the full name follows quietly ---- */
@@ -787,14 +789,20 @@ html[data-theme="dark"] {
 .vtag--soft  { color: var(--accent); background: var(--accent-wash); border-color: var(--accent-line); }   /* workshops, other tracks */
 .vtag--plain { color: var(--ink-2); background: transparent; border-color: var(--line-2); font-weight: 500; } /* preprints, topics */
 html[data-theme="dark"] .vtag--soft { color: var(--accent-2); }
-.vname { flex: 1 1 15em; min-width: 0; text-wrap: pretty; }   /* wraps beside its tag (or drops below it when space is tight); no single word left alone on the last line */
+/* the full venue name: wraps beside its tag (or drops below it when space is tight), and reads apart from the author line above */
+.vname {
+  flex: 1 1 15em; min-width: 0; text-wrap: pretty;
+  font: italic 400 14.5px/1.4 var(--serif); color: var(--venue);
+}
 
 /* "Also accepted at": tags line up in one column */
 .pub__also li, .rpub__also li {
   display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 9px; align-items: baseline;
 }
 .pub__also .vtag, .rpub__also .vtag { font-size: 11.5px; padding: 3px 0 3.5px; text-align: center; }
-.pub__also li > span:last-child, .rpub__also li > span:last-child { text-wrap: pretty; }
+.pub__also li > span:last-child, .rpub__also li > span:last-child {
+  text-wrap: pretty; font: italic 400 14px/1.4 var(--serif); color: var(--venue);
+}
 .award {
   display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
   margin-left: 3px; vertical-align: 1px;
