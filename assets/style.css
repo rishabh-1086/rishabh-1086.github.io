@@ -227,7 +227,7 @@ html[data-theme="dark"] .theme .sun { display: none; }
 html[data-theme="dark"] .theme .moon { display: block; }
 
 /* ---------- Main content ---------- */
-.main { padding: 40px 0 80px; min-width: 0; max-width: 720px; }
+.main { padding: 4px 0 80px; min-width: 0; }                  /* the column's width is set on .col - see "v5 — navigation" */
 
 .section { padding: 30px 0; }
 .section + .section { border-top: 1px solid var(--line); }
@@ -469,7 +469,7 @@ details.pub__abs p {
 .contact-row .val a:hover { color: var(--accent); }
 
 /* ---------- Research page header ---------- */
-.page-head { padding: 8px 0 4px; }
+.page-head { padding: 22px 0 4px; }
 .page-head h2 {
   font: 360 40px/1.05 var(--serif); letter-spacing: -.015em;
   margin: 6px 0 14px; color: var(--ink);
@@ -678,6 +678,8 @@ details.pub__abs p {
 }
 .email-copy:hover .copy-hint { color: var(--accent); border-color: var(--accent); }
 .email-copy.copied .copy-hint { color: #fff; background: var(--accent); border-color: var(--accent); }
+/* under 352px wide the longer address and its "Copy" tag do not fit on one line: let the tag wrap rather than push the page sideways */
+@media (max-width: 351px) { .email-copy { flex-wrap: wrap; row-gap: 4px; } }
 
 .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .cbtn {
@@ -736,31 +738,7 @@ details.pub__abs p {
 .exp__list li b { color: var(--ink); font-weight: 600; }
 
 
-/* ---------- In-page section nav (jump links) ---------- */
-.secnav {
-  position: sticky; top: 0; z-index: 30;
-  display: flex; flex-wrap: wrap; gap: 8px;
-  padding: 14px 0; margin-bottom: 8px;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-}
-.secnav a {
-  font: 500 12px/1 var(--mono); letter-spacing: .02em;
-  text-decoration: none; color: var(--ink-2);
-  padding: 8px 13px; border: 1px solid var(--line); border-radius: 100px;
-  background: var(--card); white-space: nowrap;
-  transition: color .15s ease, background .15s ease, border-color .15s ease;
-}
-.secnav a:hover { color: var(--accent); border-color: var(--accent); }
-.secnav a.is-active { color: #fff; background: var(--accent); border-color: var(--accent); }
-
-/* offset anchored targets so the sticky bar never covers a heading */
-.section__eyebrow[id], .subhead[id] { scroll-margin-top: 72px; }
-
-@media (max-width: 940px) {
-  .secnav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .secnav::-webkit-scrollbar { display: none; }
-}
+/* (the jump links are styled with the rest of the navigation, in the "v5 — navigation" block at the end of this file) */
 
 /* =============================================================
    v3 additions — venue tags, link buttons, larger figures + zoom
@@ -905,12 +883,14 @@ html.has-lightbox { overflow: hidden; }
 
 /* =============================================================
    v4 — profile sidebar
-   One card: photo, identity, affiliations, page navigation, links.
+   One card: photo, identity, affiliations, CV / email, links.
+   (Moving between pages is done from the bar at the top of the
+   page column - see "v5 — navigation" below.)
    These rules replace the sidebar styles that used to sit in each
    page's own <style> block, so there is now one copy for all pages.
    ============================================================= */
-:root { --seg-on: #FFFFFF; --meta: #6A6C72; }                        /* --meta: small grey text (dates, labels), dark enough to read at 10-12px */
-html[data-theme="dark"] { --seg-on: #2C2F3A; --meta: #9A9CA3; }
+:root { --meta: #6A6C72; }                                           /* --meta: small grey text (dates, labels), dark enough to read at 10-12px */
+html[data-theme="dark"] { --meta: #9A9CA3; }
 
 .side {
   position: static; height: auto; display: block; align-self: start;
@@ -984,34 +964,12 @@ a.aff:hover .aff__name { color: var(--accent); }
 .xp__item.is-current .aff__logo { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash); }
 .xp__item.is-current .aff__when { color: var(--accent); }
 
-/* ---- page navigation, buttons, links ---- */
+/* ---- CV and email, then profiles elsewhere ---- */
 .profile__controls {
   margin-top: 14px; margin-bottom: 16px; padding-top: 14px;
   border-top: 1px solid var(--line);
   display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 9px;
 }
-.profile__bar { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.sitenav {
-  flex: 1; min-width: 0;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;
-  padding: 4px;
-  background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px;
-}
-.sitenav a {
-  display: grid; place-items: center;
-  min-height: 32px; padding: 0 4px; border-radius: 7px;
-  font: 500 12.5px/1 var(--sans); color: var(--ink-2); text-decoration: none; white-space: nowrap;
-  transition: color .15s ease, background .15s ease;
-}
-.sitenav a:hover { color: var(--ink); background: var(--accent-wash); }
-.sitenav a[aria-current="page"] {
-  color: var(--accent); background: var(--seg-on);
-  box-shadow: 0 1px 2px rgba(26, 27, 30, .12);
-}
-.sitenav a:focus-visible { outline-offset: 1px; }
-
-.profile .theme { flex: none; width: 34px; height: 34px; border-radius: 50%; }
-
 .profile__actions { display: flex; gap: 8px; }
 .profile__actions .btn { padding: 10.5px 12px; }
 .profile__actions .btn--solid { flex: 1.5; }
@@ -1028,25 +986,12 @@ a.aff:hover .aff__name { color: var(--accent); }
 .side__note { margin: 10px 0 0; font: 400 11px/1.5 var(--mono); letter-spacing: .01em; color: var(--meta); text-align: center; }
 
 /* ---- shorter windows: the photo gives up some height so the whole card still fits and can stay in view.
-        566px = everything in the sidebar except the photo (561px) plus a little slack; below 716px it would not fit anyway. ---- */
-@media (min-width: 941px) and (min-height: 716px) {
-  .profile__photo { height: min(196px, calc(100vh - 566px)); }
+        515px = everything in the sidebar except the photo (510px) plus a little slack; below 665px it would not fit anyway. ---- */
+@media (min-width: 941px) and (min-height: 665px) {
+  .profile__photo { height: min(196px, calc(100vh - 515px)); }
 }
 
-/* ---- wide screens: the theme switch floats on the photo's corner ---- */
-@media (min-width: 941px) {
-  .profile .theme {
-    position: absolute; top: 10px; right: 10px;
-    color: #1A1B1E; background: rgba(255, 255, 255, .82); border-color: rgba(255, 255, 255, .6);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
-  }
-  .profile .theme:hover { color: var(--accent); background: #fff; border-color: #fff; }
-  html[data-theme="dark"] .profile .theme { color: #F3F1EC; background: rgba(19, 20, 25, .62); border-color: rgba(255, 255, 255, .24); }
-  html[data-theme="dark"] .profile .theme:hover { color: #fff; background: rgba(19, 20, 25, .82); border-color: rgba(255, 255, 255, .45); }
-}
-
-/* ---- tablets and narrow windows: the card lies flat above the page ---- */
+/* ---- tablets and narrow windows: the card lies flat, between the navigation bar and the page ---- */
 @media (max-width: 940px) {
   .side { padding: 22px 0 2px; border-bottom: 0; }
   .side.is-pinned { position: static; }
@@ -1069,13 +1014,11 @@ a.aff:hover .aff__name { color: var(--accent); }
   .xp { grid-area: xp; margin-top: 0; padding: 2px 0 0 22px; border-top: 0; border-left: 1px solid var(--line); }
   .profile__controls {
     grid-area: controls; margin-bottom: 0;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
   }
-  .profile__bar { flex: 1 1 290px; }
   .profile__actions { flex: 0 0 auto; }
-  .profile__actions .btn, .profile__actions .btn--solid { flex: 0 0 auto; padding-inline: 14px; }
-  .profile__links { flex: 0 0 auto; margin-top: 0; }
-  .profile__place { display: none; }
+  .profile__actions .btn, .profile__actions .btn--solid { flex: 0 0 auto; padding-inline: 16px; }
+  .profile__links { flex: 0 0 auto; margin-top: 0; gap: 8px 16px; }
   .side__note { margin: 10px 2px 0; text-align: left; }
 }
 
@@ -1100,11 +1043,9 @@ a.aff:hover .aff__name { color: var(--accent); }
   .profile__uni { margin-top: 15px; }
   .xp { margin-top: 14px; padding: 13px 0 0; border-left: 0; border-top: 1px solid var(--line); }
   .profile__controls { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 10px; margin-top: 15px; }
-  .profile__bar { flex: none; }
   .profile__actions .btn { flex: 1; padding-inline: 12px; }
   .profile__actions .btn--solid { flex: 1.5; }
-  .profile__links { margin-top: 2px; }
-  .profile__place { display: inline-flex; }
+  .profile__links { margin-top: 2px; gap: 8px 10px; }
 }
 @media (max-width: 380px) {
   .profile { grid-template-columns: 72px minmax(0, 1fr); column-gap: 12px; }
@@ -1113,5 +1054,113 @@ a.aff:hover .aff__name { color: var(--accent); }
 }
 @media (max-width: 340px) {
   .profile__name { font-size: 21.5px; }
-  .sitenav a { font-size: 12px; padding: 0 2px; }
+}
+
+/* =============================================================
+   v5 — navigation
+   One bar at the top of the page column, in two levels that look
+   different on purpose, so they cannot be mistaken for each other:
+     1. the site's pages - Home, Research, Experience - as tabs
+        (serif, the current page underlined), with the light / dark switch;
+     2. "On this page" - jump links to the sections of the page
+        being read (small, quiet; the section in view is tinted).
+   The bar stays at the top of the window while the page scrolls.
+   ============================================================= */
+:root { --topbar-h: 93px; }                  /* the bar's height; main.js keeps this equal to the real value */
+
+/* the page column: the bar, then the page */
+.col { min-width: 0; max-width: 720px; padding-top: 22px; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  padding-top: 10px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---- level 1: pages ---- */
+.topbar__row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.pagenav { display: flex; align-items: stretch; gap: 30px; min-width: 0; }
+.pagenav a {
+  position: relative; flex: none;
+  padding: 8px 0 12px;
+  font: 500 18px/1.2 var(--serif); letter-spacing: -.005em;
+  color: var(--ink-2); text-decoration: none; white-space: nowrap;
+  transition: color .15s ease;
+}
+.pagenav a::after {                                      /* a tab's underline sits on the row's rule: grey on hover, garnet for the current page */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: 2px; border-radius: 2px 2px 0 0; background: transparent;
+  transition: background .15s ease;
+}
+.pagenav a:hover { color: var(--ink); }
+.pagenav a:hover::after { background: var(--line-2); }
+.pagenav a[aria-current="page"] { color: var(--ink); }
+.pagenav a[aria-current="page"]::after { background: var(--accent); }
+.topbar .theme { flex: none; width: 32px; height: 32px; margin-bottom: 4px; border-radius: 50%; }
+
+/* ---- level 2: sections of the current page ---- */
+.secnav { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px 0; }
+.secnav__label {
+  flex: none;
+  font: 500 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--meta);
+}
+.secnav__links {
+  display: flex; align-items: center; gap: 2px; min-width: 0;
+  margin: -6px -3px; padding: 6px 3px;                   /* room inside the scrolling row for the focus ring and the taller tap area */
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.secnav__links::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: no-preference) { .secnav__links { scroll-behavior: smooth; } }
+.secnav a {
+  position: relative; flex: none;
+  padding: 7px 10px; border-radius: 7px;
+  font: 400 13px/1 var(--sans);
+  color: var(--ink-2); text-decoration: none; white-space: nowrap;
+  transition: color .15s ease, background .15s ease;
+}
+.secnav a:hover { color: var(--ink); background: var(--accent-wash); }
+.secnav a.is-active { color: var(--accent); background: var(--accent-wash); }
+.secnav a:focus-visible { outline-offset: 1px; }
+.secnav a::before { content: ""; position: absolute; inset: -6px 0; }      /* the tap area is 12px taller than the link looks */
+/* when the links do not fit (phones) the row scrolls sideways; main.js marks which side has more, and that edge fades out */
+.secnav__links.more-right { -webkit-mask-image: linear-gradient(to left, transparent, #000 34px); mask-image: linear-gradient(to left, transparent, #000 34px); }
+.secnav__links.more-left  { -webkit-mask-image: linear-gradient(to right, transparent, #000 34px); mask-image: linear-gradient(to right, transparent, #000 34px); }
+.secnav__links.more-left.more-right {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 34px, #000 calc(100% - 34px), transparent);
+          mask-image: linear-gradient(to right, transparent, #000 34px, #000 calc(100% - 34px), transparent);
+}
+
+/* a jump link stops with its heading just below the bar; so does "Skip to content" with the top of the page */
+.section__eyebrow[id], .subhead[id] { scroll-margin-top: calc(var(--topbar-h) + 20px); }
+.main { scroll-margin-top: var(--topbar-h); }
+/* ... and the headings that are jumped to fade in without the usual 14px slide: the browser works out where to stop
+   from where a heading is drawn, so a heading caught mid-slide would end up 14px too close to the bar */
+.subhead[id].reveal, .section__head.reveal { transform: none; }
+
+/* ---- tablets and phones: the bar is the first thing on the page, edge to edge, above the profile card ---- */
+@media (max-width: 940px) {
+  :root { --topbar-h: 87px; }
+  .shell { display: flex; flex-direction: column; align-items: stretch; }
+  .col { display: contents; }                            /* lets the bar and the page take their places directly in the stack */
+  .side { align-self: stretch; }
+  .topbar { order: -1; margin-inline: -22px; padding: 6px 22px 0; }      /* 22px = the page's side padding at these widths */
+  .page-head { padding-top: 8px; }
+  .pagenav { gap: 26px; }
+  .pagenav a { padding: 8px 0 11px; font-size: 17.5px; }
+}
+@media (max-width: 360px) {
+  .pagenav { gap: 20px; }
+  .pagenav a { font-size: 16.5px; }
+  .secnav { gap: 8px; }
+  .secnav a { padding-inline: 8px; }
+}
+/* very short windows (a phone held sideways): the bar scrolls away with the page instead of taking up the screen */
+@media (max-height: 460px) {
+  .topbar { position: static; }
+  .section__eyebrow[id], .subhead[id] { scroll-margin-top: 18px; }
+  .main { scroll-margin-top: 0; }
 }

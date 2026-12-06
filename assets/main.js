@@ -108,27 +108,75 @@
   }
 
 
-  /* ---- In-page section nav: highlight current section ---- */
+  /* ---- Navigation bar: publish its height, so a jump link stops with its heading just below the bar ---- */
+  function bindTopbar() {
+    var bar = document.querySelector(".topbar");
+    if (!bar) return;
+    function update() { root.style.setProperty("--topbar-h", bar.offsetHeight + "px"); }
+    update();
+    window.addEventListener("resize", update);
+    window.addEventListener("load", update);
+    if ("ResizeObserver" in window) new ResizeObserver(update).observe(bar);
+  }
+
+  /* ---- "On this page": tint the link of the section being read ---- */
   function bindSecnav() {
     var nav = document.querySelector(".secnav");
     if (!nav) return;
-    var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
-    var map = {}; var targets = [];
-    links.forEach(function (a) {
+    var bar = document.querySelector(".topbar") || nav;
+    var strip = nav.querySelector(".secnav__links") || nav;
+    var links = [], targets = [];
+    Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (a) {
       var el = document.getElementById(a.getAttribute("href").slice(1));
-      if (el) { map[el.id] = a; targets.push(el); }
+      if (el) { links.push(a); targets.push(el); }
     });
-    if (!("IntersectionObserver" in window) || !targets.length) return;
-    if (links[0]) links[0].classList.add("is-active");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          links.forEach(function (l) { l.classList.remove("is-active"); });
-          if (map[e.target.id]) map[e.target.id].classList.add("is-active");
-        }
+    if (!targets.length) return;
+    var current = -1, queued = false, settle = 0;
+
+    /* on phones the links may not fit in the row: mark which side has more (that edge fades out) */
+    function edges() {
+      var max = strip.scrollWidth - strip.clientWidth;
+      strip.classList.toggle("more-left", strip.scrollLeft > 2);
+      strip.classList.toggle("more-right", strip.scrollLeft < max - 2);
+    }
+    /* ... and, once the page has stopped moving, slide the row so the current section's link is in view */
+    function reveal() {
+      var a = links[current];
+      if (!a || strip.scrollWidth <= strip.clientWidth) return;
+      var s = strip.getBoundingClientRect(), r = a.getBoundingClientRect();
+      if (r.left < s.left + 30) strip.scrollLeft -= s.left + 30 - r.left;
+      else if (r.right > s.right - 30) strip.scrollLeft += r.right - (s.right - 30);
+    }
+    function mark(i) {
+      if (i === current) return;
+      current = i;
+      links.forEach(function (a, k) {
+        a.classList.toggle("is-active", k === i);
+        if (k === i) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
       });
-    }, { rootMargin: "-18% 0px -72% 0px", threshold: 0 });
-    targets.forEach(function (t) { io.observe(t); });
+      window.clearTimeout(settle);
+      settle = window.setTimeout(reveal, 140);
+    }
+    /* the section being read is the last one whose heading has come up to the bar (within 64px of it);
+       at the end of the page it is the last one */
+    function update() {
+      queued = false;
+      var doc = document.documentElement;
+      var line = Math.max(bar.getBoundingClientRect().bottom, 0) + 64, i = 0;
+      targets.forEach(function (t, k) { if (t.getBoundingClientRect().top <= line) i = k; });
+      if (doc.scrollHeight > window.innerHeight + 2 && window.innerHeight + window.pageYOffset >= doc.scrollHeight - 2) i = targets.length - 1;
+      mark(i);
+      edges();
+    }
+    function queue() { if (!queued) { queued = true; window.requestAnimationFrame(update); } }
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    window.addEventListener("load", queue);
+    /* headings also move without any scrolling: when the web fonts arrive, or an abstract is opened */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+    if ("ResizeObserver" in window) new ResizeObserver(queue).observe(document.body);
+    strip.addEventListener("scroll", edges, { passive: true });
+    update();
   }
 
   /* ---- Figures: click (or Enter / Space) on a thumbnail to see it large ---- */
@@ -237,7 +285,7 @@
 
   function init() {
     bindTheme(); bindReveal(); bindNewsScroll();
-    bindCopy(); bindSecnav(); bindYear(); bindZoom();
+    bindCopy(); bindTopbar(); bindSecnav(); bindYear(); bindZoom();
     bindSide(); bindLogos();
   }
   if (document.readyState === "loading") {
