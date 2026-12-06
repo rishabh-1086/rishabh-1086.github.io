@@ -131,6 +131,79 @@
     targets.forEach(function (t) { io.observe(t); });
   }
 
+  /* ---- Figures: click (or Enter / Space) on a thumbnail to see it large ---- */
+  function bindZoom() {
+    var thumbs = document.querySelectorAll(".pub__media img, .rpub__media img");
+    if (!thumbs.length) return;
+
+    var box = document.createElement("div");
+    box.className = "lightbox";
+    box.hidden = true;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Figure");
+    box.innerHTML =
+      '<button class="lightbox__close" type="button" aria-label="Close figure">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+      '</button>' +
+      '<figure class="lightbox__fig"><img alt=""><figcaption><b></b><span></span></figcaption></figure>';
+    document.body.appendChild(box);
+
+    var big = box.querySelector("img");
+    var capTitle = box.querySelector("figcaption b");
+    var capText = box.querySelector("figcaption span");
+    var closeBtn = box.querySelector(".lightbox__close");
+    var opener = null, hideTimer = null;
+
+    function open(img) {
+      var card = img.closest(".pub, .rpub");
+      var title = card && card.querySelector(".pub__title, .rpub__title");
+      opener = img.parentNode;
+      clearTimeout(hideTimer);
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt || "";
+      capTitle.textContent = title ? title.textContent : "";
+      capText.textContent = img.getAttribute("data-caption") || "";
+      box.hidden = false;
+      var bar = window.innerWidth - root.clientWidth;      /* scrollbar width, 0 with overlay scrollbars */
+      if (bar > 0) document.body.style.paddingRight = bar + "px";
+      root.classList.add("has-lightbox");
+      void box.offsetWidth;                       /* start the fade from the hidden state */
+      box.classList.add("is-open");
+      closeBtn.focus();
+    }
+    function close() {
+      box.classList.remove("is-open");
+      root.classList.remove("has-lightbox");
+      document.body.style.paddingRight = "";
+      hideTimer = setTimeout(function () { box.hidden = true; }, 200);
+      if (opener) opener.focus();
+    }
+
+    Array.prototype.forEach.call(thumbs, function (img) {
+      var wrap = img.parentNode;
+      var card = img.closest(".pub, .rpub");
+      var title = card && card.querySelector(".pub__title, .rpub__title");
+      wrap.classList.add("is-zoomable");
+      wrap.setAttribute("tabindex", "0");
+      wrap.setAttribute("role", "button");
+      wrap.setAttribute("aria-label", "Enlarge figure" + (title ? ": " + title.textContent : ""));
+      wrap.addEventListener("click", function () { open(img); });
+      wrap.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); }
+      });
+    });
+
+    box.addEventListener("click", function (e) {
+      if (!e.target.closest("figcaption")) close();   /* the caption stays selectable */
+    });
+    document.addEventListener("keydown", function (e) {
+      if (box.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "Tab") { e.preventDefault(); closeBtn.focus(); }
+    });
+  }
+
   /* ---- Footer year ---- */
   function bindYear() {
     document.querySelectorAll("[data-year]").forEach(function (y) {
@@ -140,7 +213,7 @@
 
   function init() {
     bindTheme(); bindReveal(); bindNewsScroll();
-    bindCopy(); bindSecnav(); bindYear();
+    bindCopy(); bindSecnav(); bindYear(); bindZoom();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
