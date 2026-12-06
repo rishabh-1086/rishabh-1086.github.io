@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20260926b">
+<link rel="stylesheet" href="assets/style.css?v=20261205">
 <style>
 /* Sidebar profile and affiliations */
 .side {
@@ -627,86 +627,86 @@
     <div class="rlist">
 
       <article class="rpub reveal">
-        <div class="rpub__media fig"><img src="images/research/AdviSD_Overview.png" alt="AdviSD: an advisor model learns to advise a frontier LLM via targeted multi-turn self-distillation" loading="lazy"></div>
+        <div class="rpub__media fill"><img src="images/research/AdviSD_Thumb.png" alt="AdviSD overview: a small trained advisor advises a frozen frontier LLM on a multi-turn tool task; it learns from the task reward, and only advice decisions that pass a contrast gate are self-distilled" data-caption="A small trained advisor writes advice, or abstains, before each response of a frozen frontier LLM on a multi-turn tool task. It is trained with GRPO on the task reward plus self-distillation, applied only at the advice decisions that pass the contrast gate. Schematic; the six bars are illustrative." loading="lazy"></div>
         <div class="rpub__body">
           <h4 class="rpub__title">AdviSD: Learning to Advise Frontier LLMs via Targeted Multi-Turn Self-Distillation</h4>
           <p class="rpub__authors"><b>Rishabh Agrawal</b>, Hejie Cui, Shasha Li, Shanchan Wu, Sercan Ö. Arık</p>
-          <p class="rpub__venue">arXiv preprint 2026</p>
+          <p class="rpub__venue"><span class="vtag vtag--plain">arXiv 2026</span> <span class="vname">Preprint</span></p>
           <div class="rpub__links">
-            <a class="chip" href="https://arxiv.org/pdf/2609.38142" target="_blank" rel="noopener">PAPER</a>
+            <a class="chip chip--paper" href="https://arxiv.org/pdf/2609.38142" target="_blank" rel="noopener">PAPER</a>
           </div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>A small trainable advisor can steer a frozen language-model executor using natural-language advice. In addition to learning from task rewards, the advisor can use feedback from completed interactions to improve its advice. However, a plausible correction need not change execution, yet learning from such corrections can still affect the advisor's future decisions in other contexts. In a shared-parameter model, we prove that such corrections can limit learning if their targets favor useful advice less strongly than those of other corrections. Keeping them less often than the rest improves the model's eventual performance compared to learning from every correction. Motivated by this, our method, Advisor Self-Distillation (AdviSD), pairs outcome-based reinforcement learning with self-distillation from a feedback-conditioned copy of the advisor selectively. Reflection proposes corrections, and the advisor scores the same recorded executor response with and without its issued advice, using the magnitude of the difference to select decisions for supervision. This approach does not require executor likelihoods or additional executor rollouts. Experiments with Qwen3-8B advisors for Gemini and Claude show that AdviSD outperforms advisor-GRPO by 4.2–6.4 percentage points on BFCL-v3 and by 3.9–5.1 score points on EnvScaler. The trained advisors generalize to out-of-domain tasks and transfer across different executor versions and model families. AdviSD also beats matched-count random selection, supporting the value of its selection rule.</p></details>
       </article>
 
       <article class="rpub reveal">
-        <div class="rpub__media fig"><img src="images/research/DistIL_Overview.png" alt="DistIL: distributional DAgger with future-aware credit assignment" loading="lazy"></div>
+        <div class="rpub__media fill"><img src="images/research/DistIL_Thumb.png" alt="DistIL overview: a student policy climbs steadily to a feedback-conditioned teacher, while on-policy self-distillation goes up and down" data-caption="The teacher is the same model conditioned on rich feedback: execution traces, tool outputs, expert corrections, self-evaluations. DistIL trains the student toward it with a forward cross-entropy on the student's own rollouts, which guarantees monotonic improvement; on-policy self-distillation (OPSD) has no such guarantee. Height stands for the student's performance. Schematic, not plotted data." loading="lazy"></div>
         <div class="rpub__body">
           <h4 class="rpub__title">Reinforcement Learning from Rich Feedback with Distributional DAgger</h4>
           <p class="rpub__authors"><b>Rishabh Agrawal</b>, Jacob Fein-Ashley, Paria Rashidinejad</p>
-          <p class="rpub__venue">Advances in Neural Information Processing Systems (NeurIPS) 2026</p>
+          <p class="rpub__venue"><span class="vtag">NeurIPS 2026</span> <span class="vname">Advances in Neural Information Processing Systems</span></p>
           <div class="rpub__also">
             <span>Also accepted at</span>
             <ul>
-              <li>ICML 2026 Workshop on RL from World Feedback</li>
-              <li>3rd AI for Math Workshop: Toward Self-Evolving Scientific Agents at ICML 2026</li>
-              <li>Continual Reinforcement Learning Workshop at RLC 2026</li>
-              <li>Second Workshop on the Foundations of Post-training at COLT 2026</li>
+              <li><span class="vtag vtag--soft">ICML 2026</span> <span>Workshop on RL from World Feedback</span></li>
+              <li><span class="vtag vtag--soft">ICML 2026</span> <span>3rd AI for Math Workshop: Toward Self-Evolving Scientific Agents</span></li>
+              <li><span class="vtag vtag--soft">RLC 2026</span> <span>Continual Reinforcement Learning Workshop</span></li>
+              <li><span class="vtag vtag--soft">COLT 2026</span> <span>Second Workshop on the Foundations of Post-training</span></li>
             </ul>
           </div>
           <div class="rpub__links">
-            <a class="chip" href="https://arxiv.org/pdf/2606.05152" target="_blank" rel="noopener">PAPER</a>
-            <a class="chip" href="https://rishabh-1086.github.io/project-distIL/" target="_blank" rel="noopener">PROJECT WEBSITE</a>
-            <a class="chip" href="https://github.com/rishabh-1086/distIL" target="_blank" rel="noopener">CODE</a>
-            <!--<a class="chip" href="https://sites.google.com/view/rlxf-icml2026" target="_blank" rel="noopener">Workshop</a>-->
+            <a class="chip chip--paper" href="https://arxiv.org/pdf/2606.05152" target="_blank" rel="noopener">PAPER</a>
+            <a class="chip chip--site" href="https://rishabh-1086.github.io/project-distIL/" target="_blank" rel="noopener">PROJECT WEBSITE</a>
+            <a class="chip chip--code" href="https://github.com/rishabh-1086/distIL" target="_blank" rel="noopener">CODE</a>
+            <!--<a class="chip chip--site" href="https://sites.google.com/view/rlxf-icml2026" target="_blank" rel="noopener">Workshop</a>-->
           </div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>Reasoning models have advanced quickly, but the dominant RL-from-verifiable-rewards (RLVR) recipe stays narrow: sample many responses and reward each with a single correctness bit. Many settings, though, provide far richer feedback — execution traces, tool outputs, expert corrections, and self-evaluations. We use such feedback through DistIL, a distributional variant of the classic DAgger algorithm in which the learner has local access to an expert distribution over the states its current policy visits. This yields a simple forward cross-entropy objective that admits a black-box expert and whose sequence-level gradient propagates future expert–student disagreement back to earlier decisions. We show that prior self-distillation objectives based on reverse-KL or Jensen–Shannon do not guarantee monotonic policy improvement, whereas forward cross-entropy does — and additionally enjoys regret guarantees and optimizes a lower bound on teacher-weighted likelihood of success, improving Pass@N. Empirically, DistIL improves over RLVR and self-distillation baselines across scientific reasoning, coding, and hard mathematics.</p></details>
       </article>
 
       <article class="rpub reveal">
-        <div class="rpub__media fig"><img src="images/research/BFM_Overview.png" alt="RBFM: robust task inference under dynamics shift" loading="lazy"></div>
+        <div class="rpub__media fill"><img src="images/research/RBFM_Thumb.png" alt="Robust BFM overview: one frozen behavior foundation model; FB-IL and RBFM infer different task vectors, and only RBFM keeps walking as the dynamics shift" data-caption="One frozen behavior foundation model, two ways to infer the task vector z. FB-IL minimizes the imitation loss under the nominal dynamics; RBFM minimizes the worst case over an uncertainty set of dynamics, so its return holds up better as the dynamics shift. Schematic, not plotted data." loading="lazy"></div>
         <div class="rpub__body">
           <h4 class="rpub__title">When Dynamics Shift, Robust Task Inference Wins: Offline Imitation Learning with Behavior Foundation Models Revisited</h4>
           <p class="rpub__authors"><b>Rishabh Agrawal</b>, Rahul Jain, Ashutosh Nayyar</p>
-          <p class="rpub__venue">Advances in Neural Information Processing Systems (NeurIPS) 2026</p>
+          <p class="rpub__venue"><span class="vtag">NeurIPS 2026</span> <span class="vname">Advances in Neural Information Processing Systems</span></p>
           <div class="rpub__links">
-            <a class="chip" href="https://arxiv.org/pdf/2605.17017" target="_blank" rel="noopener">PAPER</a>
-            <!--<a class="chip" href="https://arxiv.org/abs/2605.17017" target="_blank" rel="noopener">arXiv</a>-->
+            <a class="chip chip--paper" href="https://arxiv.org/pdf/2605.17017" target="_blank" rel="noopener">PAPER</a>
+            <!--<a class="chip chip--paper" href="https://arxiv.org/abs/2605.17017" target="_blank" rel="noopener">arXiv</a>-->
           </div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>Behavior Foundation Models (BFMs) enable scalable imitation learning by pretraining task-agnostic representations that adapt rapidly to new tasks — but existing BFMs assume fixed dynamics, limiting robustness under real-world shifts such as changes in friction, actuation, or sensor noise. We formulate BFM task inference as a robust minimax optimization over an uncertainty set of dynamics, enabling adaptation to worst-case perturbations without touching pretraining. To our knowledge this is the first BFM framework robust to dynamics shifts while using only offline data from a single nominal environment. Two variants, RBFM-Light and RBFM-Heavy, trade computation against robustness while preserving fast task inference, and both significantly outperform standard BFM and robust offline IL baselines under dynamics shifts.</p></details>
       </article>
 
       <article class="rpub reveal">
-        <div class="rpub__media fig"><img src="images/research/bedroil.png" alt="BE-DROIL overview" loading="lazy"></div>
+        <div class="rpub__media fill"><img src="images/research/BEDROIL_Thumb.png" alt="BE-DROIL overview: expert demos come from nominal dynamics; under shifted dynamics BE-DROIL stays on course while behavioral cloning fails" data-caption="Expert demonstrations exist only under the nominal dynamics. BE-DROIL solves a min-max over the dynamics in an uncertainty set around the nominal one, subject to the balance equation, which becomes worst-case weights on the nominal data. Under shifted dynamics it stays on course where behavioral cloning degrades. Schematic, not plotted data." loading="lazy"></div>
         <div class="rpub__body">
           <h4 class="rpub__title">Balance Equation-based Distributionally Robust Offline Imitation Learning</h4>
           <p class="rpub__authors"><b>Rishabh Agrawal</b>, Yusuf Alvi, Rahul Jain, Ashutosh Nayyar</p>
-          <p class="rpub__venue">8th Annual Conference on Learning for Dynamics and Control (L4DC) 2026</p>
+          <p class="rpub__venue"><span class="vtag">L4DC 2026</span> <span class="vname">8th Annual Conference on Learning for Dynamics and Control</span></p>
           <div class="rpub__also">
             <span>Also accepted at</span>
             <ul>
-              <li>Workshop on Embodied and Safe-Assured Robotic Systems at NeurIPS 2025 <b>(Oral presentation)</b></li>
+              <li><span class="vtag vtag--soft">NeurIPS 2025</span> <span>Workshop on Embodied and Safe-Assured Robotic Systems <span class="award">Oral presentation</span></span></li>
             </ul>
           </div>
           <div class="rpub__links">
-            <a class="chip" href="https://arxiv.org/pdf/2511.07942" target="_blank" rel="noopener">PAPER</a>
-            <!--<a class="chip" href="https://arxiv.org/pdf/2511.07942" target="_blank" rel="noopener">arXiv</a>-->
-            <a class="chip" href="https://drive.google.com/file/d/18N2SxQt2KH1-woaaxWRmWElP4vXIaXfo/view?usp=sharing" target="_blank" rel="noopener">TALK</a>
+            <a class="chip chip--paper" href="https://arxiv.org/pdf/2511.07942" target="_blank" rel="noopener">PAPER</a>
+            <!--<a class="chip chip--paper" href="https://arxiv.org/pdf/2511.07942" target="_blank" rel="noopener">arXiv</a>-->
+            <a class="chip chip--talk" href="https://drive.google.com/file/d/18N2SxQt2KH1-woaaxWRmWElP4vXIaXfo/view?usp=sharing" target="_blank" rel="noopener">TALK</a>
           </div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>Standard imitation learning implicitly assumes environment dynamics remain fixed between training and deployment — an assumption that rarely holds, since modeling inaccuracies, parameter variation, and adversarial perturbations all shift transition dynamics and degrade performance. We learn robust policies from expert demonstrations collected under nominal dynamics alone, formulating the problem as a distributionally robust optimization over an uncertainty set of transition models. Crucially, we show this worst-case objective can be reformulated entirely in terms of the nominal data distribution, enabling tractable offline learning. On continuous-control benchmarks, the approach achieves superior robustness and generalization over state-of-the-art offline IL baselines, especially under perturbed or shifted environments.</p></details>
       </article>
 
       <article class="rpub reveal">
-        <div class="rpub__media fig"><img src="images/research/AAAI_DC.png" alt="Thesis overview: offline imitation learning" loading="lazy"></div>
+        <div class="rpub__media fig wide"><img src="images/research/AAAI_DC.png" alt="Thesis overview: offline imitation learning" loading="lazy"></div>
         <div class="rpub__body">
           <h4 class="rpub__title">Towards Offline Imitation Learning: Strictly Batch Settings, Generalization, and Variability in Expertise</h4>
           <p class="rpub__authors"><b>Rishabh Agrawal</b></p>
-          <p class="rpub__venue">Proceedings of the AAAI Conference on Artificial Intelligence, AAAI Doctoral Consortium Track 2026</p>
+          <p class="rpub__venue"><span class="vtag vtag--soft">AAAI 2026</span> <span class="vname">Proceedings of the AAAI Conference on Artificial Intelligence, AAAI Doctoral Consortium Track</span></p>
           <div class="rpub__links">
-            <a class="chip" href="https://ojs.aaai.org/index.php/AAAI/article/view/42139" target="_blank" rel="noopener">PAPER</a>
+            <a class="chip chip--paper" href="https://ojs.aaai.org/index.php/AAAI/article/view/42139" target="_blank" rel="noopener">PAPER</a>
           </div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>My doctoral research develops a unified framework for offline imitation learning that tackles three challenges: sample efficiency in strictly batch settings, robustness and generalization under dynamics shifts, and learning from demonstrations of varying quality. At its core is a paradigm for strictly offline IL based on enforcing the Markov Balance Equation, realized through conditional density estimation in the CKIL and MBIL algorithms. Building on this, I developed the first distributionally robust offline IL framework under a stationarity constraint, and now extend it through Robust Behavior Foundation Models that generalize across dynamics shifts. Finally, I propose a variational approach for learning from crowdsourced demonstrations by inferring demonstrator expertise — together broadening the applicability of IL to robotics, healthcare, and autonomous systems.</p></details>
@@ -717,8 +717,8 @@
         <div class="rpub__body">
           <h4 class="rpub__title">Markov Balance Satisfaction Improves Performance in Strictly Batch Offline Imitation Learning</h4>
           <p class="rpub__authors"><b>Rishabh Agrawal</b>, Nathan Dahlin, Rahul Jain, Ashutosh Nayyar</p>
-          <p class="rpub__venue">Proceedings of the AAAI Conference on Artificial Intelligence 2025</p>
-          <div class="rpub__links"><a class="chip" href="https://arxiv.org/pdf/2408.09125" target="_blank" rel="noopener">PAPER</a></div>
+          <p class="rpub__venue"><span class="vtag">AAAI 2025</span> <span class="vname">Proceedings of the AAAI Conference on Artificial Intelligence</span></p>
+          <div class="rpub__links"><a class="chip chip--paper" href="https://arxiv.org/pdf/2408.09125" target="_blank" rel="noopener">PAPER</a></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>We address imitation where the learner relies solely on observed behavior, with no environment interaction, no supplementary datasets beyond the expert's, and no knowledge of transition dynamics — a more constrained and realistic setting than most SOTA IL methods assume. Our method uses the Markov balance equation and introduces a conditional density estimation framework, employing conditional normalizing flows for transition dynamics estimation to satisfy a balance equation for the environment. Across Classic Control and MuJoCo, it consistently outperforms many state-of-the-art IL algorithms.</p></details>
       </article>
@@ -728,8 +728,8 @@
         <div class="rpub__body">
           <h4 class="rpub__title">Conditional Kernel Imitation Learning for Continuous State Environments</h4>
           <p class="rpub__authors"><b>Rishabh Agrawal</b>, Nathan Dahlin, Rahul Jain, Ashutosh Nayyar</p>
-          <p class="rpub__venue">7th Annual Conference on Learning for Dynamics and Control (L4DC) 2025</p>
-          <div class="rpub__links"><a class="chip" href="https://github.com/rishabh-1086/CKIL/blob/main/CKIL_Full_Paper.pdf" target="_blank" rel="noopener">PAPER</a></div>
+          <p class="rpub__venue"><span class="vtag">L4DC 2025</span> <span class="vname">7th Annual Conference on Learning for Dynamics and Control</span></p>
+          <div class="rpub__links"><a class="chip chip--paper" href="https://github.com/rishabh-1086/CKIL/blob/main/CKIL_Full_Paper.pdf" target="_blank" rel="noopener">PAPER</a></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>Classical IL methods such as behavioral cloning and inverse RL are highly sensitive to estimation errors, an acute problem in continuous state spaces, while distribution-matching approaches often require additional online interaction. We consider imitation in continuous state environments based solely on observed behavior — without transition dynamics, reward structure, or any further interaction. Our approach builds on the Markov balance equation with a conditional kernel density estimation framework, estimating dynamics via conditional kernel density estimators that satisfy the environment's probabilistic balance equations. We establish asymptotic consistency and show consistently superior empirical performance over many state-of-the-art IL algorithms.</p></details>
       </article>
@@ -739,8 +739,8 @@
         <div class="rpub__body">
           <h4 class="rpub__title">Policy Optimization for Strictly Batch Imitation Learning</h4>
           <p class="rpub__authors"><b>Rishabh Agrawal</b>, Nathan Dahlin, Rahul Jain, Ashutosh Nayyar</p>
-          <p class="rpub__venue">Workshop on Optimization for Machine Learning at NeurIPS 2024</p>
-          <div class="rpub__links"><a class="chip" href="https://opt-ml.org/papers/2024/paper84.pdf" target="_blank" rel="noopener">PAPER</a></div>
+          <p class="rpub__venue"><span class="vtag vtag--soft">NeurIPS 2024</span> <span class="vname">Workshop on Optimization for Machine Learning</span></p>
+          <div class="rpub__links"><a class="chip chip--paper" href="https://opt-ml.org/papers/2024/paper84.pdf" target="_blank" rel="noopener">PAPER</a></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>We address imitation based solely on observed behavior — without transition dynamics, reward structure, or any additional environment interaction. The approach leverages conditional kernel density estimation and performs policy optimization to satisfy the Markov balance equation associated with the environment, working effectively in both discrete and continuous state settings under strictly offline optimization. We establish basic asymptotic consistency and show consistently superior empirical performance over many state-of-the-art IL algorithms.</p></details>
       </article>
@@ -750,8 +750,8 @@
         <div class="rpub__body">
           <h4 class="rpub__title">A Reinforcement Learning Framework for QoS-Driven Radio Resource Scheduler</h4>
           <p class="rpub__authors">Jitender Singh Shekhawat, <b>Rishabh Agrawal</b>, K. Gautam Shenoy, Rajath Shashidhara</p>
-          <p class="rpub__venue">IEEE Conference on Global Communications (GLOBECOM) 2020</p>
-          <div class="rpub__links"><a class="chip" href="https://ieeexplore.ieee.org/document/9322182" target="_blank" rel="noopener">PAPER</a></div>
+          <p class="rpub__venue"><span class="vtag">GLOBECOM 2020</span> <span class="vname">IEEE Conference on Global Communications</span></p>
+          <div class="rpub__links"><a class="chip chip--paper" href="https://ieeexplore.ieee.org/document/9322182" target="_blank" rel="noopener">PAPER</a></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>In cellular systems the MAC scheduler allocates radio resources to meet each flow's quality-of-service requirements while maximizing throughput and fairness — a delicate balance traditionally struck with hand-crafted, carefully tuned metrics that 5G's diverse QoS needs further complicate. We propose a reinforcement learning scheduler that learns an allocation policy to jointly optimize multiple objectives, letting operators express priorities per QoS class. A flexible neural architecture adapts to varying numbers of flows, simplifying training and making it viable for constrained systems. In simulation it outperforms conventional heuristics such as M-LWDF, EXP-RULE, and LOG-RULE and stays robust to changes in radio environment and traffic.</p></details>
       </article>
@@ -761,8 +761,8 @@
         <div class="rpub__body">
           <h4 class="rpub__title">CoPASample: A Heuristics Based Covariance Preserving Data Augmentation</h4>
           <p class="rpub__authors"><b>Rishabh Agrawal</b>, Paridhi Kothari</p>
-          <p class="rpub__venue">The Fifth International Conference on Machine Learning, Optimization, and Data Science (LOD) 2019</p>
-          <div class="rpub__links"><a class="chip" href="https://link.springer.com/chapter/10.1007/978-3-030-37599-7_26" target="_blank" rel="noopener">PAPER</a></div>
+          <p class="rpub__venue"><span class="vtag">LOD 2019</span> <span class="vname">The Fifth International Conference on Machine Learning, Optimization, and Data Science</span></p>
+          <div class="rpub__links"><a class="chip chip--paper" href="https://link.springer.com/chapter/10.1007/978-3-030-37599-7_26" target="_blank" rel="noopener">PAPER</a></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>Effective data augmentation generates samples that improve a model's accuracy and robustness. We propose CoPASample, an algorithm that generates samples reflecting the first- and second-order statistics of the dataset, augmenting it while preserving total covariance. To avoid the exponential cost of generating augmentation points, we formulate an optimization problem motivated by the ν-SVR approach to iteratively compute a heuristic-based optimal set of points in polynomial time. Experiments across several datasets, with comparisons to other augmentation methods, validate the approach.</p></details>
       </article>
@@ -772,8 +772,8 @@
         <div class="rpub__body">
           <h4 class="rpub__title">Determining the Optimal Fuzzifier Range for Alpha-Planes of General Type-2 Fuzzy Sets</h4>
           <p class="rpub__authors">Shreyas Kulkarni, <b>Rishabh Agrawal</b>, Frank Chung-Hoon Rhee</p>
-          <p class="rpub__venue">IEEE International Conference on Fuzzy Systems (FUZZ-IEEE) 2018</p>
-          <div class="rpub__links"><a class="chip" href="https://ieeexplore.ieee.org/document/8491556" target="_blank" rel="noopener">PAPER</a></div>
+          <p class="rpub__venue"><span class="vtag">FUZZ-IEEE 2018</span> <span class="vname">IEEE International Conference on Fuzzy Systems</span></p>
+          <div class="rpub__links"><a class="chip chip--paper" href="https://ieeexplore.ieee.org/document/8491556" target="_blank" rel="noopener">PAPER</a></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>The fuzzifier parameter strongly shapes the final cluster partitions in fuzzy c-means and its interval and general type-2 variants, yet is usually chosen by experience. We adaptively compute suitable fuzzifier ranges for each α-plane of a general type-2 fuzzy set for a given dataset, deriving the footprint of uncertainty per α-plane via histogram-based membership generation and iterating to converged fuzzifier values. Experiments on several datasets validate the method's effectiveness.</p></details>
       </article>
@@ -788,8 +788,8 @@
         <div class="rpub__body">
           <h4 class="rpub__title">Method and System for Radio-Resource Scheduling in Telecommunication Network</h4>
           <p class="rpub__authors">Jitender Singh Shekhawat, <b>Rishabh Agrawal</b>, Anshuman Nigam, Konchady Gautam Shenoy, Yash Jain</p>
-          <p class="rpub__venue">US Patent · 2022</p>
-          <div class="rpub__links"><a class="chip" href="https://patents.google.com/patent/US11523411B2/en" target="_blank" rel="noopener">US&nbsp;11,523,411&nbsp;B2</a></div>
+          <p class="rpub__venue"><span class="vtag">US Patent 2022</span></p>
+          <div class="rpub__links"><a class="chip chip--patent" href="https://patents.google.com/patent/US11523411B2/en" target="_blank" rel="noopener">US&nbsp;11,523,411&nbsp;B2</a></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>A method for radio-resource scheduling in a telecommunication network that selects an objective from a set of objectives, prioritizes flows accordingly, and feeds state parameters of active bearers into a reinforcement learning network configured with a reward aligned to the selected objective, which then returns a per-bearer radio resource allocation for the current transmission time interval.</p></details>
       </article>
@@ -800,12 +800,12 @@
     <div class="rlist">
 
       <article class="rpub reveal">
-        <div class="rpub__media fig"><img src="images/research/Diffusion.png" alt="Diffusion modality restoration" loading="lazy"></div>
+        <div class="rpub__media fig wide"><img src="images/research/Diffusion.png" alt="Diffusion modality restoration" loading="lazy"></div>
         <div class="rpub__body">
           <h4 class="rpub__title">Restoring Multimodal Missing Modalities with Diffusion Models</h4>
           <p class="rpub__authors">Diffusion-based modality restoration conditioned on available modalities for personality-trait prediction.</p>
-          <p class="rpub__venue">Multimodal · Diffusion</p>
-          <div class="rpub__links"><a class="chip" href="https://github.com/rishabh-1086/Remodiff" target="_blank" rel="noopener">CODE</a></div>
+          <p class="rpub__venue"><span class="vtag vtag--plain">Multimodal</span> <span class="vtag vtag--plain">Diffusion</span></p>
+          <div class="rpub__links"><a class="chip chip--code" href="https://github.com/rishabh-1086/Remodiff" target="_blank" rel="noopener">CODE</a></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>Real-world multimodal datasets are often incomplete, degrading downstream prediction. We condition a trained diffusion model on the available modalities to reconstruct the missing one, extracting emotion-rich features from text, video, and audio and exploring early, late, and transformer-based fusion to integrate reconstructed modalities for personality-trait inference. We evaluate on the ChaLearn First Impressions V2 dataset.</p></details>
       </article>
@@ -815,8 +815,8 @@
         <div class="rpub__body">
           <h4 class="rpub__title">RLHF-based Optimization of Recommendations using a Large Language Model</h4>
           <p class="rpub__authors">A recommendation system that aligns an LLM's reward model with user preferences via RLHF and DPO.</p>
-          <p class="rpub__venue">RLHF · LLM</p>
-          <div class="rpub__links"><a class="chip" href="https://github.com/rishabh-1086/LLM-RL4Rec" target="_blank" rel="noopener">CODE</a></div>
+          <p class="rpub__venue"><span class="vtag vtag--plain">RLHF</span> <span class="vtag vtag--plain">LLM</span></p>
+          <div class="rpub__links"><a class="chip chip--code" href="https://github.com/rishabh-1086/LLM-RL4Rec" target="_blank" rel="noopener">CODE</a></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>We study optimizing LLM-based recommenders with two methodologies — Reinforcement Learning from Human Feedback and Direct Preference Optimization — developing separate pipelines to fine-tune LLMs for inferred user preferences. On MovieLens, supervised fine-tuning and preference tuning both improve recommendation quality, highlighting the potential and limits of LLM-based systems for recommendation.</p></details>
       </article>
@@ -826,8 +826,8 @@
         <div class="rpub__body">
           <h4 class="rpub__title">Action-Quantized Offline Reinforcement Learning</h4>
           <p class="rpub__authors">State-conditioned action quantization with VQ-VAE, jointly trained with offline RL for ~20% gains.</p>
-          <p class="rpub__venue">Offline RL · VQ-VAE</p>
-          <div class="rpub__links"><a class="chip" href="https://github.com/rishabh-1086/saq-rl" target="_blank" rel="noopener">CODE</a></div>
+          <p class="rpub__venue"><span class="vtag vtag--plain">Offline RL</span> <span class="vtag vtag--plain">VQ-VAE</span></p>
+          <div class="rpub__links"><a class="chip chip--code" href="https://github.com/rishabh-1086/saq-rl" target="_blank" rel="noopener">CODE</a></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>Continuous action settings often force approximations that hurt offline RL, while discrete settings allow more precise constraints and regularizers. Using a VQ-VAE, we learn state-conditioned action quantization (SAQ) to avoid the exponential complexity of naive discretization, strengthening methods such as IQL and CQL. Jointly training the VQ-VAE with the offline RL objective yields further gains — roughly 20% improvements on locomotion, adroit, and kitchen tasks.</p></details>
       </article>
@@ -837,8 +837,8 @@
         <div class="rpub__body">
           <h4 class="rpub__title">Earthquake Damage Prediction</h4>
           <p class="rpub__authors">Feature engineering and ensembling (LightGBM, CatBoost, XGBoost); F1 = 0.7541, 2nd of 50 teams.</p>
-          <p class="rpub__venue">Gradient Boosting · Ensemble</p>
-          <div class="rpub__links"><a class="chip" href="https://github.com/rishabh-1086/Earthquake-Damage-Prediction" target="_blank" rel="noopener">CODE</a></div>
+          <p class="rpub__venue"><span class="vtag vtag--plain">Gradient Boosting</span> <span class="vtag vtag--plain">Ensemble</span></p>
+          <div class="rpub__links"><a class="chip chip--code" href="https://github.com/rishabh-1086/Earthquake-Damage-Prediction" target="_blank" rel="noopener">CODE</a></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>Using building location and construction data from the 2015 Gorkha earthquake in Nepal, we predict per-building damage levels with feature engineering, gradient-boosting algorithms, and ensemble models, achieving an F1 score of 0.7541 on the test set.</p></details>
       </article>
@@ -848,7 +848,7 @@
         <div class="rpub__body">
           <h4 class="rpub__title">Application of r-Cyclic Matrices in Data Augmentation</h4>
           <p class="rpub__authors">A covariance-preserving augmentation scheme with a polynomial-time heuristic, motivated by ν-SVR.</p>
-          <p class="rpub__venue">Optimization · Augmentation</p>
+          <p class="rpub__venue"><span class="vtag vtag--plain">Optimization</span> <span class="vtag vtag--plain">Augmentation</span></p>
           <div class="rpub__links"></div>
         </div>
         <details class="rpub__abs"><summary>Abstract</summary><p>To counter data insufficiency while preserving covariance after augmentation, we design an algorithm that turns the otherwise exponential computation into polynomial time via a heuristic, formulating an optimization problem motivated by ν-SVR. Experiments on several UCI datasets across multiple classifiers demonstrate the effectiveness of the approach.</p></details>
@@ -876,6 +876,6 @@
   </main>
 </div>
 
-<script src="assets/main.js?v=20260926b" defer></script>
+<script src="assets/main.js?v=20261205" defer></script>
 </body>
 </html>
